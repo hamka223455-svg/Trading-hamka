@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Trading Demo - IDR</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            background: linear-gradient(45deg, #00ff88, #00ccff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .balance-section {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .balance {
+            font-size: 2em;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .balance span {
+            color: #00ff88;
+            font-size: 1.2em;
+        }
+
+        .game-section {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .multiplier-section {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .multiplier-display {
+            background: rgba(0,255,136,0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 40px 20px;
+            text-align: center;
+            border: 2px solid rgba(0,255,136,0.3);
+            height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .multiplier {
+            font-size: 4em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 0 0 30px rgba(0,255,136,0.5);
+        }
+
+        .multiplier.positive {
+            background: linear-gradient(45deg, #00ff88, #00ccff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .multiplier.negative {
+            background: linear-gradient(45deg, #ff4444, #ff6666);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .status {
+            font-size: 1.2em;
+            opacity: 0.8;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .deposit-input {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 15px;
+            padding: 15px 20px;
+            color: white;
+            font-size: 1.1em;
+            width: 150px;
+            text-align: center;
+        }
+
+        .deposit-btn {
+            background: linear-gradient(45deg, #00ff88, #00ccff);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 15px;
+            color: white;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 25px rgba(0,255,136,0.3);
+        }
+
+        .deposit-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(0,255,136,0.4);
+        }
+
+        .deposit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .withdraw-btn {
+            background: linear-gradient(45deg, #ffaa00, #ffdd44);
+            border: none;
+            padding: 20px 40px;
+            border-radius: 20px;
+            color: #000;
+            font-size: 1.3em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 15px 40px rgba(255,170,0,0.4);
+            display: none;
+        }
+
+        .withdraw-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 50px rgba(255,170,0,0.5);
+        }
+
+        .stats {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .stats-header {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .stat-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .stat-value {
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .profit { color: #00ff88; }
+        .loss { color: #ff4444; }
+
+        .history {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .history-item {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9em;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        .history-profit {
+            color: #00ff88;
+            font-weight: bold;
+        }
+
+        .history-loss {
+            color: #ff4444;
+            font-weight: bold;
+        }
+
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .win-animation {
+            animation: bounce 0.6s ease-in-out;
+        }
+
+        @media (max-width: 768px) {
+            .game-section {
+                flex-direction: column;
+            }
+            
+            .multiplier {
+                font-size: 2.5em;
+            }
+            
+            .stat-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊Crypto Hamka📊</h1>
+            <p>Trading IDR - Sistem Spaceman Adil</p>
+        </div>
+
+        <div class="balance-section">
+            <div class="balance">
+                Saldo: <span id="balance">Rp 1.000.000</span>
+            </div>
+        </div>
+
+        <div class="game-section">
+            <div class="multiplier-section">
+                <div class="multiplier-display">
+                    <div class="particles" id="particles"></div>
+                    <div class="multiplier positive" id="multiplier">+1.00x</div>
+                    <div class="status" id="status">Masukkan deposit & WITHDRAW untuk profit</div>
+                </div>
+                <div class="controls">
+                    <input type="number" class="deposit-input" id="depositAmount" value="10000" min="1000" max="500000" placeholder="Rp">
+                    <button class="deposit-btn" id="depositBtn" onclick="makeDeposit()">DEPOSIT</button>
+                    <button class="withdraw-btn" id="withdrawBtn" onclick="withdraw()">WITHDRAW</button>
+                </div>
+            </div>
+            
+            <div class="stats">
+                <div class="stats-header">📊 Statistik & History</div>
+                
+                <div class="stat-cards">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalDeposits">0</div>
+                        <div>Total Deposit</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value profit" id="totalWithdraws">0</div>
+                        <div>Total Withdraw</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalProfit">Rp 0</div>
+                        <div>Total Profit</div>
+                    </div>
+                </div>
+                
+                <div class="history">
+                    <div id="historyList">
+                        <div style="text-align: center; opacity: 0.6; font-style: italic;">
+                            Belum ada history trading
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let balance = 5000; // Saldo awal lebih besar
+        let currentMultiplier = 1.00;
+        let isTradingActive = false;
+        let tradingInterval;
+        let currentDeposit = 0;
+        let totalDeposits = 0;
+        let totalWithdraws = 0;
+        let totalProfit = 0;
+        let history = [];
+        let momentum = 0; // Sistem momentum untuk trend
+
+        const balanceEl = document.getElementById('balance');
+        const multiplierEl = document.getElementById('multiplier');
+        const statusEl = document.getElementById('status');
+        const depositBtn = document.getElementById('depositBtn');
+        const withdrawBtn = document.getElementById('withdrawBtn');
+        const depositAmountEl = document.getElementById('depositAmount');
+        const particlesEl = document.getElementById('particles');
+        const historyListEl = document.getElementById('historyList');
+
+        function formatRupiah(amount) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(amount);
+        }
+
+        function updateBalance() {
+            balanceEl.textContent = formatRupiah(balance);
+        }
+
+        function updateStats() {
+            document.getElementById('totalDeposits').textContent = totalDeposits;
+            document.getElementById('totalWithdraws').textContent = totalWithdraws;
+            document.getElementById('totalProfit').textContent = formatRupiah(totalProfit);
+        }
+
+        function addToHistory(deposit, multiplier, profitLoss) {
+            const timestamp = new Date().toLocaleTimeString('id-ID');
+            const multiplierText = (multiplier >= 0 ? '+' : '') + multiplier.toFixed(2) + 'x';
+            const isProfit = profitLoss >= 0;
+            
+            const historyItem = document.createElement('div');
+            historyItem.className = 'history-item';
+            historyItem.innerHTML = `
+                <span>${timestamp} | Rp ${deposit.toLocaleString()}</span>
+                <span class="${isProfit ? 'history-profit' : 'history-loss'}">
+                    ${multiplierText} | ${formatRupiah(profitLoss)}
+                </span>
+            `;
+            
+            historyListEl.insertBefore(historyItem, historyListEl.firstChild);
+            
+            while (historyListEl.children.length > 10) {
+                historyListEl.removeChild(historyListEl.lastChild);
+            }
+            
+            if (historyListEl.children.length > 1 && historyListEl.children[1].style.fontStyle === 'italic') {
+                historyListEl.removeChild(historyListEl.children[1]);
+            }
+        }
+
+        function makeDeposit() {
+            currentDeposit = parseInt(depositAmountEl.value);
+            
+            if (currentDeposit > balance || currentDeposit < 1000) {
+                alert('Saldo tidak cukup atau deposit terlalu kecil!');
+                return;
+            }
+
+            balance -= currentDeposit;
+            totalDeposits++;
+            updateBalance();
+            updateStats();
+
+            isTradingActive = true;
+            depositBtn.disabled = true;
+            withdrawBtn.style.display = 'inline-block';
+            statusEl.textContent = 'Trading aktif! WITHDRAW kapan saja untuk ambil profit';
+            momentum = 0; // Reset momentum
+            
+            startTrading();
+        }
+
+        function getFairMovement() {
+            // Sistem yang lebih adil dengan momentum
+            const baseVolatility = 0.12; // Dikurangi dari 0.8
+            let movement;
+            
+            // 65% kemungkinan naik, 35% turun (lebih menguntungkan player)
+            if (Math.random() < 0.65) {
+                // Naik - momentum positif bertambah
+                momentum = Math.min(momentum + 0.02, 0.15);
+                movement = (0.08 + momentum) * (0.8 + Math.random() * 0.4);
+            } else {
+                // Turun - momentum negatif berkurang
+                momentum = Math.max(momentum - 0.03, -0.12);
+                movement = -(0.06 + Math.abs(momentum)) * (0.7 + Math.random() * 0.3);
+            }
+            
+            return movement;
+        }
+
+        function startTrading() {
+            tradingInterval = setInterval(() => {
+                // Gerakan lebih lambat dan adil
+                const movement = getFairMovement();
+                currentMultiplier += movement;
+                
+                // Batas multiplier lebih luas: -15x sampai +30x
+                currentMultiplier = Math.max(-15, Math.min(30, currentMultiplier));
+
+                // Smooth multiplier display (2 desimal)
+                const multiplierText = (currentMultiplier >= 0 ? '+' : '') + currentMultiplier.toFixed(2) + 'x';
+                multiplierEl.textContent = multiplierText;
+                
+                multiplierEl.className = 'multiplier ' + (currentMultiplier >= 0 ? 'positive' : 'negative');
+
+            }, 300); // Diperlama dari 150ms ke 300ms
+        }
+
+        function withdraw() {
+            clearInterval(tradingInterval);
+            isTradingActive = false;
+            
+            // Hitung profit/loss berdasarkan multiplier FINAL
+            const finalAmount = Math.floor(currentDeposit * Math.max(0.01, currentMultiplier)); // Minimal 1% return
+            const profitLoss = finalAmount - currentDeposit;
+            balance += finalAmount;
+            
+            totalWithdraws++;
+            totalProfit += profitLoss;
+            
+            updateBalance();
+            updateStats();
+            
+            addToHistory(currentDeposit, currentMultiplier, profitLoss);
+            
+            const multiplierText = (currentMultiplier >= 0 ? '+' : '') + currentMultiplier.toFixed(2) + 'x';
+            
+            if (currentMultiplier >= 0.5) { // Profit signifikan
+                multiplierEl.parentElement.classList.add('win-animation');
+                statusEl.innerHTML = `🚀 BIG PROFIT! ${formatRupiah(profitLoss)} (${multiplierText})`;
+                createGreenParticles();
+            } else if (currentMultiplier >= 0) {
+                statusEl.innerHTML = `✅ PROFIT! ${formatRupiah(profitLoss)} (${multiplierText})`;
+            } else {
+                statusEl.innerHTML = `📉 LOSS! ${formatRupiah(profitLoss)} (${multiplierText})`;
+            }
+            
+            withdrawBtn.style.display = 'none';
+            depositBtn.disabled = false;
+            
+            setTimeout(() => {
+                multiplierEl.parentElement.classList.remove('win-animation');
+                statusEl.textContent = 'Masukkan deposit & WITHDRAW untuk trading';
+                multiplierEl.textContent = '+1.00x';
+                multiplierEl.className = 'multiplier positive';
+                currentMultiplier = 1.00;
+            }, 5000); // Ditambah jadi 5 detik
+        }
+
+        function createGreenParticles() {
+            for (let i = 0; i < 35; i++) { // Lebih banyak partikel
+                const particle = document.createElement('div');
+                particle.style.cssText = `
+                    position: absolute;
+                    width: ${4 + Math.random() * 8}px;
+                    height: ${4 + Math.random() * 8}px;
+                    background: radial-gradient(circle, #00ff88, transparent);
+                    border-radius: 50%;
+                    pointer-events: none;
+                    left: ${Math.random() * 100}%;
+                    top: ${Math.random() * 100}%;
+                    animation: particle-float ${1 + Math.random()}s ease-out forwards;
+                `;
+                particlesEl.appendChild(particle);
+                
+                setTimeout(() => particle.remove(), 1500);
+            }
+        }
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes particle-float {
+                0% {
+                    transform: translateY(0) scale(1);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(-120px) scale(0);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !isTradingActive) {
+                makeDeposit();
+            } else if (e.key.toLowerCase() === 'w' && isTradingActive) {
+                withdraw();
+            }
+        });
+
+        updateBalance();
+        updateStats();
+    </script>
+</body>
+  </html>
