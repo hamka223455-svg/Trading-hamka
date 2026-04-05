@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 TRADING HAMKA - Premium Trading Platform</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-glow: linear-gradient(45deg, #00ff88, #00ccff, #ff00ff);
+            --secondary-glow: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+            --danger-glow: linear-gradient(45deg, #ff6b6b, #ff5252);
+            --success-glow: linear-gradient(45deg, #00ff88, #00cc66);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+            background-attachment: fixed;
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background Particles */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #00ff88, transparent),
+                radial-gradient(2px 2px at 40px 70px, #00ccff, transparent),
+                radial-gradient(1px 1px at 90px 40px, #ff00ff, transparent),
+                radial-gradient(1px 1px at 130px 80px, #00ff88, transparent);
+            background-repeat: repeat;
+            background-size: 200px 100px;
+            animation: float 20s infinite linear;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            100% { transform: translateY(-20px) rotate(360deg); }
+        }
+
+        /* Premium Glass Effect */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 
+                0 25px 45px rgba(0,0,0,0.3),
+                0 0 0 1px rgba(255,255,255,0.05),
+                inset 0 1px 0 rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .glass:hover::before { left: 100%; }
+
+        .container { 
+            max-width: 1400px; 
+            margin: 0 auto; 
+            padding: 20px; 
+        }
+
+        /* Premium Header */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 4px;
+            background: var(--primary-glow);
+            border-radius: 2px;
+            box-shadow: 0 0 20px rgba(0,255,136,0.5);
+        }
+
+        .header h1 {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(2.5em, 5vw, 4em);
+            font-weight: 900;
+            background: var(--primary-glow);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 40px rgba(0,255,136,0.5);
+            margin-bottom: 15px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 10px #00ff88); }
+            to { filter: drop-shadow(0 0 20px #00ccff); }
+        }
+
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* User Info Premium */
+        .user-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 20px 30px;
+            border-radius: 25px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.15);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .user-wallet {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2em;
+            box-shadow: 0 0 20px rgba(0,255,136,0.5);
+        }
+
+        /* Stats Cards Premium */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            padding: 30px 25px;
+            border-radius: 25px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 35px 60px rgba(0,0,0,0.4);
+        }
+
+        .stat-card i {
+            font-size: 3em;
+            margin-bottom: 15px;
+            opacity: 0.7;
+        }
+
+        .stat-value { 
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5em; 
+            font-weight: 800; 
+            background: var(--primary-glow);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .stat-label { 
+            font-size: 1em; 
+            opacity: 0.8; 
+            font-weight: 500;
+        }
+
+        /* Game Area */
+        .game-area { 
+            display: grid; 
+            grid-template-columns: 1fr 450px; 
+            gap: 40px; 
+            margin-bottom: 40px; 
+        }
+
+        .chart-container {
+            border-radius: 30px;
+            padding: 30px;
+            height: 550px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chart-container::after {
+            content: '📊 Live Chart';
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 0.9em;
+            opacity: 0.6;
+            font-weight: 500;
+        }
+
+        /* Controls Panel */
+        .controls { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 25px; 
+        }
+
+        .balance-card {
+            padding: 35px;
+            border-radius: 25px;
+            text-align: center;
+            position: relative;
+        }
+
+        .balance-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .balance { 
+            font-family: 'Orbitron', monospace;
+            font-size: 3em; 
+            font-weight: 900; 
+            background: var(--success-glow);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        /* Status & Multiplier */
+        .status {
+            padding: 25px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 1.1em;
+            text-align: center;
+            position: relative;
+        }
+
+        .status.active {
+            background: rgba(255,107,107,0.2);
+            border: 2px solid rgba(255,107,107,0.5);
+            animation: pulse-danger 1.5s infinite;
+            box-shadow: 0 0 30px rgba(255,107,107,0.3);
+        }
+
+        .multiplier {
+            font-family: 'Orbitron', monospace;
+            font-size: 4.5em;
+            font-weight: 900;
+            text-align: center;
+            padding: 30px;
+            border-radius: 25px;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border: 3px solid transparent;
+            background: var(--glass-bg);
+        }
+
+        .multiplier.positive {
+            background: rgba(0,255,136,0.15);
+            border-color: rgba(0,255,136,0.5);
+            box-shadow: 0 0 40px rgba(0,255,136,0.4);
+            color: #00ff88;
+            text-shadow: 0 0 30px #00ff88;
+        }
+
+        .multiplier.negative {
+            background: rgba(255,107,107,0.2);
+            border-color: rgba(255,107,107,0.5);
+            box-shadow: 0 0 40px rgba(255,107,107,0.3);
+            color: #ff6b6b;
+            text-shadow: 0 0 30px #ff6b6b;
+        }
+
+        /* Premium Buttons */
+        .btn {
+            padding: 20px 30px;
+            border: none;
+            border-radius: 20px;
+            font-size: 1.3em;
+            font-weight: 700;
+            font-family: 'Exo 2', sans-serif;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before { left: 100%; }
+
+        .btn-beli {
+            background: var(--success-glow);
+            color: #000;
+            box-shadow: 0 15px 35px rgba(0,255,136,0.4);
+            font-size: 1.4em;
+        }
+
+        .btn-beli:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 25px 50px rgba(0,255,136,0.6);
+        }
+
+        .btn-jual {
+            background: var(--danger-glow);
+            color: white;
+            box-shadow: 0 15px 35px rgba(255,107,107,0.4);
+        }
+
+        .btn-jual:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 25px 50px rgba(255,107,107,0.6);
+        }
+
+        .btn-rewards {
+            background: linear-gradient(45deg, #ffaa00, #ff6b00);
+            color: white;
+            box-shadow: 0 15px 35px rgba(255,170,0,0.4);
+            font-size: 1.1em;
+            padding: 15px 25px;
+        }
+
+        .btn:disabled { 
+            opacity: 0.4; 
+            cursor: not-allowed; 
+            transform: none !important; 
+        }
+
+        /* Input Premium */
+        .input-group {
+            position: relative;
+        }
+
+        input {
+            width: 100%;
+            padding: 20px 25px;
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            background: rgba(255,255,255,0.03);
+            color: white;
+            font-size: 1.3em;
+            text-align: center;
+            font-weight: 500;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: rgba(0,255,136,0.5);
+            box-shadow: 0 0 20px rgba(0,255,136,0.3);
+            transform: scale(1.02);
+        }
+
+        input::placeholder { 
+            color: rgba(255,255,255,0.4); 
+        }
+
+        /* History */
+        .history {
+            border-radius: 25px;
+            padding: 25px;
+            max-height: 250px;
+            overflow-y: auto;
+            background: rgba(0,0,0,0.4);
+        }
+
+        .history h3 {
+            margin-bottom: 20px;
+            color: #00ff88;
+            font-weight: 600;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+
+        .history-item:hover {
+            background: rgba(0,255,136,0.1);
+            transform: translateX(5px);
+        }
+
+        /* Modal Premium */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(30px);
+        }
+
+        .modal.active { display: flex; align-items: center; justify-content: center; }
+
+        .modal-content {
+            padding: 50px 40px;
+            border-radius: 30px;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+        }
+
+        .modal-content h2 {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            background: var(--primary-glow);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+/* Rewards Page Premium - FIXED SCROLL ✅ */
+.rewards-page {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at center, rgba(0,255,136,0.1) 0%, rgba(0,0,0,0.95) 70%);
+    backdrop-filter: blur(20px);
+    overflow-y: auto;           /* ⭐ TAMBAH INI */
+    padding: 20px 0;           /* ⭐ TAMBAH INI */
+    -webkit-overflow-scrolling: touch;  /* ⭐ MOBILE SMOOTH */
+}
+.rewards-page.active { display: block; }
+.rewards-container {
+    max-width: 700px;
+    margin: 20px auto;         /* ⭐ UBAH */
+    padding: 40px 20px;        /* ⭐ UBAH */
+    max-height: 90vh;          /* ⭐ TAMBAH INI */
+    overflow-y: auto;          /* ⭐ TAMBAH INI */
+}
+
+/* ⭐ SCROLLBAR PREMIUM */
+.rewards-container::-webkit-scrollbar {
+    width: 8px;
+}
+.rewards-container::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+}
+.rewards-container::-webkit-scrollbar-thumb {
+    background: linear-gradient(45deg, #00ff88, #00ccff);
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+.rewards-container::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(45deg, #00ccff, #00ff88);
+    box-shadow: 0 0 10px rgba(0,255,136,0.5);
+}
+    
+
+        .rewards-page.active { display: block; }
+
+        .rewards-container {
+            max-width: 700px;
+            margin: 60px auto;
+            padding: 40px;
+        }
+
+        .reward-item {
+            padding: 35px;
+            border-radius: 25px;
+            margin: 25px 0;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reward-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--primary-glow);
+        }
+
+        .reward-item:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 35px 70px rgba(0,255,136,0.4);
+        }
+
+        .reward-item.claimed {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .reward-title { 
+            font-size: 1.8em; 
+            font-weight: 800;
+            background: var(--primary-glow);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .reward-price { 
+            font-size: 1.4em; 
+            font-weight: 700;
+            color: #ff6b6b;
+            margin-bottom: 20px;
+        }
+
+        .reward-code-section { 
+            background: rgba(0,255,136,0.2); 
+            padding: 25px; 
+            border-radius: 20px; 
+            margin-top: 20px; 
+            display: none;
+            border: 2px solid rgba(0,255,136,0.4);
+        }
+        
+        .reward-code { 
+            font-family: 'Orbitron', monospace; 
+            font-size: 1.8em; 
+            color: #00ff88; 
+            background: rgba(0,0,0,0.6); 
+            padding: 20px; 
+            border-radius: 15px; 
+            word-break: break-all;
+            margin: 15px 0;
+            box-shadow: inset 0 0 20px rgba(0,255,136,0.2);
+        }
+        
+        .phone-number { 
+            background: rgba(255,107,107,0.2); 
+            padding: 20px; 
+            border-radius: 15px; 
+            font-weight: 700; 
+            color: #ff6b6b;
+            font-size: 1.1em;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .game-area { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .user-info { 
+                flex-direction: column; 
+                gap: 20px; 
+                text-align: center; 
+            }
+            .header h1 { font-size: 2.5em; }
+            .multiplier { font-size: 3.5em; }
+            .stats { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login/Register Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-content glass">
+            <i class="fas fa-lock" style="font-size: 3em; color: #00ff88; margin-bottom: 20px;"></i>
+            <h2 id="modalTitle">🚀 Login Premium</h2>
+            <div id="loginForm">
+                <input type="text" id="loginUsername" placeholder="👤 Username">
+                <input type="password" id="loginPassword" placeholder="🔒 Password">
+                <button class="btn btn-beli" onclick="auth.login()">
+                    <i class="fas fa-sign-in-alt"></i> MASUK
+                </button>
+            </div>
+            <div id="registerForm" style="display: none;">
+                <input type="text" id="registerUsername" placeholder="👤 Username Baru">
+                <input type="password" id="registerPassword" placeholder="🔒 Password">
+                <input type="password" id="confirmPassword" placeholder="🔒 Konfirmasi Password">
+                <button class="btn btn-beli" onclick="auth.register()">
+                    <i class="fas fa-user-plus"></i> DAFTAR PREMIUM
+                </button>
+            </div>
+            <button class="modal-toggle" onclick="auth.toggleForm()" style="background: none; border: 2px solid rgba(255,255,255,0.3); color: white; padding: 12px 24px; margin: 15px 5px 0;">
+                Sudah punya akun? Login!
+            </button>
+            <button class="modal-toggle" onclick="auth.closeModal()" style="background: rgba(255,107,107,0.3); border: 2px solid rgba(255,107,107,0.3); color: white; padding: 12px 24px; margin: 15px 5px 0;">
+                <i class="fas fa-times"></i> Tutup
+            </button>
+        </div>
+    </div>
+
+    <!-- Rewards Page -->
+    <div class="rewards-page" id="rewardsPage">
+        <div class="rewards-container glass">
+            <div style="text-align: center; margin-bottom: 40px;">
+                <i class="fas fa-gift" style="font-size: 4em; color: #00ff88; margin-bottom: 20px;"></i>
+                <h1 style="font-family: 'Orbitron', monospace; font-size: 2.5em; margin-bottom: 10px;">🎁 PREMIUM REWARDS</h1>
+                <p style="opacity: 0.9; font-size: 1.2em;">Tukar Saldo Anda ke Hadiah Eksklusif!</p>
+            </div>
+            
+            <button class="btn btn-jual" onclick="showGame()" style="width: auto; margin-bottom: 30px; padding: 15px 40px;">
+                <i class="fas fa-arrow-left"></i> Kembali Trading
+            </button>
+            
+            <div class="reward-item glass" onclick="claimReward('11 diamond ml', 500000000000000000000n)">
+                <i class="fas fa-gem" style="font-size: 2.5em; color: #00ff88; float: right; opacity: 0.8;"></i>
+                <div class="reward-title">💎 11 Diamond Mobile Legends</div>
+                <div class="reward-price">💰 Harga: <strong>500 Quadriliun</strong></div>
+                <div class="reward-code-section" id="code-11-diamond"></div>
+            </div>
+            
+            <div class="reward-item glass" onclick="claimReward('80 robux', 100000000000000000000n)">
+                <i class="fas fa-coins" style="font-size: 2.5em; color: #ffaa00; float: right; opacity: 0.8;"></i>
+                <div class="reward-title">🪙 80 Robux Roblox</div>
+                <div class="reward-price">💰 Harga: <strong>100 Quadriliun</strong></div>
+                <div class="reward-code-section" id="code-80-robux"></div>
+            </div>
+            
+            <div class="reward-item glass" onclick="claimReward('VIP discord', 1000000000000000000n)">
+                <i class="fab fa-discord" style="font-size: 2.5em; color: #7289da; float: right; opacity: 0.8;"></i>
+                <div class="reward-title">👑 VIP Discord Server</div>
+                <div class="reward-price">💰 Harga: <strong>1 Quadriliun</strong></div>
+                <div class="reward-code-section" id="code-vip-discord"></div>
+            </div>
+            
+            <div class="reward-item glass" onclick="claimReward('Premium discord', 500000000000000000n)">
+                <i class="fas fa-crown" style="font-size: 2.5em; color: #ffd700; float: right; opacity: 0.8;"></i>
+                <div class="reward-title">⭐ Premium Discord</div>
+                <div class="reward-price">💰 Harga: <strong>500 Billion</strong></div>
+                <div class="reward-code-section" id="code-premium-discord"></div>
+            </div>
+            
+            <div class="reward-item glass" onclick="claimReward('Member kelas atas', 500000000000000000000n)">
+                <i class="fas fa-trophy" style="font-size: 2.5em; color: #ffd700; float: right; opacity: 0.8;"></i>
+                <div class="reward-title">🥇 Member Kelas Atas</div>
+                <div class="reward-price">💰 Harga: <strong>500 Triliun</strong></div>
+                <div class="reward-code-section" id="code-member-atas"></div>
+            </div>
+            
+            <div class="reward-item glass" onclick="claimReward('Member kelas menengah', 500000000000n)">
+                <i class="fas fa-medal" style="font-size: 2.5em; color: #ff6b00; float: right; opacity: 0.8;"></i>
+                <div class="reward-title">🥈 Member Kelas Menengah</div>
+                <div class="reward-price">💰 Harga: <strong>500 Miliar</strong></div>
+                <div class="reward-code-section" id="code-member-menengah"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="gameContainer" style="display: none;">
+        <div class="user-info glass">
+            <div class="user-wallet">
+                <div class="user-avatar" id="userAvatar">👤</div>
+                <strong id="currentUser" style="font-size: 1.3em;">Guest</strong> 
+                | <span id="quickBalance" style="color: #00ff88; font-weight: 700;">Rp0</span>
+            </div>
+            <div>
+                <button class="btn btn-rewards" onclick="showRewards()">
+                    <i class="fas fa-gift"></i> Rewards
+                </button>
+                <button class="logout-btn btn btn-jual" onclick="auth.logout()" style="padding: 15px 25px; font-size: 1em;">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+
+        <div class="header">
+            <h1>🚀 TRADING HAMKA PREMIUM</h1>
+            <p><i class="fas fa-fire"></i> MAIN & MENANGKAN SEBANYAK-BANYAKNYA! 🔥</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card glass">
+                <i class="fas fa-chart-line"></i>
+                <div class="stat-value" id="winRate">100%</div>
+                <div class="stat-label">Win Rate</div>
+            </div>
+            <div class="stat-card glass">
+                <i class="fas fa-rocket"></i>
+                <div class="stat-value" id="maxMultiplier">1.00x</div>
+                <div class="stat-label">Max Multiplier</div>
+            </div>
+            <div class="stat-card glass">
+                <i class="fas fa-dollar-sign"></i>
+                <div class="stat-value" id="totalProfit">Rp0</div>
+                <div class="stat-label">Total Profit</div>
+            </div>
+        </div>
+
+        <div class="game-area">
+            <div class="chart-container glass">
+                <canvas id="multiplierChart"></canvas>
+            </div>
+
+            <div class="controls">
+                <div class="balance-card glass">
+                    <div class="balance-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <div class="balance" id="balance">Rp10.000.000</div>
+                    <div style="font-size: 1.2em; opacity: 0.8; font-weight: 500;">Saldo Premium Anda</div>
+                </div>
+
+                <div class="status waiting glass" id="status">
+                    <i class="fas fa-play-circle"></i> BELI dulu untuk mulai trading!
+                </div>
+
+                <div class="multiplier waiting glass" id="currentMultiplier">0.00x</div>
+
+                <div class="input-group">
+                    <label style="font-weight: 600; margin-bottom: 15px; font-size: 1.1em;">
+                        <i class="fas fa-coins"></i> Jumlah Beli (Rp):
+                    </label>
+                    <input type="text" id="betAmount" placeholder="Masukkan jumlah sesuka hati...">
+                </div>
+
+                <button class="btn btn-beli" id="buyBtn">
+                    <i class="fas fa-rocket"></i> 🚀 BELI & MULAI TRADING
+                </button>
+                <button class="btn btn-jual" id="sellBtn" disabled>
+                    <i class="fas fa-cash-register"></i> JUAL & AMBIL PROFIT
+                </button>
+
+                <div class="history glass">
+                    <h3><i class="fas fa-history"></i> Riwayat Trading Premium</h3>
+                    <div id="historyList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Authentication System (SAME AS BEFORE - TIDAK BERUBAH)
+        const auth = {
+            currentUser: null,
+            users: JSON.parse(localStorage.getItem('tradingUsers')) || {},
+
+            init() {
+                const savedUser = localStorage.getItem('currentUser');
+                if (savedUser && this.users[savedUser]) {
+                    this.currentUser = savedUser;
+                    document.getElementById('gameContainer').style.display = 'block';
+                    document.getElementById('authModal').style.display = 'none';
+                    document.getElementById('currentUser').textContent = savedUser;
+                    document.getElementById('userAvatar').textContent = savedUser.charAt(0).toUpperCase();
+                    game.loadUserData();
+                } else {
+                    document.getElementById('authModal').classList.add('active');
+                }
+            },
+
+            register() {
+                const username = document.getElementById('registerUsername').value.trim();
+                const password = document.getElementById('registerPassword').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+
+                if (!username || !password || !confirmPassword) {
+                    alert('❌ Semua field harus diisi!');
+                    return;
+                }
+
+                if (password !== confirmPassword) {
+                    alert('❌ Password tidak cocok!');
+                    return;
+                }
+
+                if (this.users[username]) {
+                    alert('❌ Username sudah terdaftar!');
+                    return;
+                }
+
+                this.users[username] = {
+                    password: password,
+                    balance: 10000000,
+                    gameHistory: [],
+                    wins: 0,
+                    totalGames: 0
+                };
+
+                localStorage.setItem('tradingUsers', JSON.stringify(this.users));
+                alert('✅ Registrasi Premium Berhasil! Silakan Login.');
+                this.toggleForm();
+            },
+
+            login() {
+                const username = document.getElementById('loginUsername').value.trim();
+                const password = document.getElementById('loginPassword').value;
+
+                if (this.users[username] && this.users[username].password === password) {
+                    this.currentUser = username;
+                    localStorage.setItem('currentUser', username);
+                    document.getElementById('currentUser').textContent = username;
+                    document.getElementById('userAvatar').textContent = username.charAt(0).toUpperCase();
+                    document.getElementById('authModal').classList.remove('active');
+                    document.getElementById('gameContainer').style.display = 'block';
+                    game.loadUserData();
+                } else {
+                    alert('❌ Username atau password salah!');
+                }
+            },
+
+            logout() {
+                localStorage.removeItem('currentUser');
+                this.currentUser = null;
+                document.getElementById('gameContainer').style.display = 'none';
+                document.getElementById('authModal').classList.add('active');
+                document.getElementById('loginUsername').value = '';
+                document.getElementById('loginPassword').value = '';
+            },
+
+            toggleForm() {
+                const loginForm = document.getElementById('loginForm');
+                const registerForm = document.getElementById('registerForm');
+                const title = document.getElementById('modalTitle');
+                const toggleBtn = document.querySelector('.modal-toggle');
+                
+                if (loginForm.style.display !== 'none') {
+                    loginForm.style.display = 'none';
+                    registerForm.style.display = 'block';
+                    title.textContent = '📝 Daftar Akun Premium';
+                    toggleBtn.textContent = 'Sudah punya akun? Login!';
+                } else {
+                    loginForm.style.display = 'block';
+                    registerForm.style.display = 'none';
+                    title.textContent = '🚀 Login Premium';
+                    toggleBtn.textContent = 'Belum punya akun? Daftar!';
+                }
+            },
+
+            closeModal() {
+                if (this.currentUser) {
+                    document.getElementById('authModal').classList.remove('active');
+                }
+            }
+        };
+
+        // Rewards System (SAME AS BEFORE)
+        function generateCode() {
+            return 'HAMKA-' + Math.random().toString(36).substr(2, 9).toUpperCase() + '-' + Date.now().toString(36).substr(4, 6).toUpperCase();
+        }
+
+        function claimReward(rewardName, price) {
+            const rewardItem = event.currentTarget;
+            if (rewardItem.classList.contains('claimed')) return;
+
+            if (game.balance < Number(price)) {
+                alert('❌ Saldo tidak mencukupi untuk claim reward ini!');
+                return;
+            }
+
+            game.balance -= Number(price);
+            game.updateUI();
+            
+            const code = generateCode();
+            const codeSection = rewardItem.querySelector('.reward-code-section');
+            codeSection.innerHTML = `
+                <div style="color: #00ff88; font-weight: 800; font-size: 1.3em; margin-bottom: 15px;">
+                    ✅ <i class="fas fa-check-circle"></i> ${rewardName.toUpperCase()} BERHASIL DI CLAIM!
+                </div>
+                <div class="reward-code">KODE: ${code}</div>
+                <div class="phone-number">
+                    📱 <strong>KIRIM KODE INI KE:</strong><br>
+                    <i class="fas fa-whatsapp" style="color: #25D366; font-size: 1.5em;"></i>
+                    <strong style="font-size: 1.5em;">082254591986</strong><br>
+                    <small>⏰ Admin akan proses dalam 24 jam kerja</small>
+                </div>
+            `;
+            codeSection.style.display = 'block';
+            rewardItem.classList.add('claimed');
+        }
+
+        function showRewards() {
+            document.getElementById('rewardsPage').classList.add('active');
+            document.getElementById('gameContainer').style.display = 'none';
+        }
+
+        function showGame() {
+            document.getElementById('rewardsPage').classList.remove('active');
+            document.getElementById('gameContainer').style.display = 'block';
+        }
+
+        // Game Class (SAME AS BEFORE - DENGAN SAVE DATA)
+        class SpacemanGame {
+            constructor() {
+                this.balance = 10000000;
+                this.currentBet = 0;
+                this.current
+                this.currentMultiplier = 0;
+                this.isGameActive = false;
+                this.isBetPlaced = false;
+                this.gameHistory = [];
+                this.wins = 0;
+                this.totalGames = 0;
+                this.chart = null;
+                this.chartData = [];
+                this.gameInterval = null;
+                this.init();
+            }
+
+            loadUserData() {
+                if (auth.currentUser) {
+                    const userData = auth.users[auth.currentUser];
+                    this.balance = userData.balance || 10000000;
+                    this.gameHistory = userData.gameHistory || [];
+                    this.wins = userData.wins || 0;
+                    this.totalGames = userData.totalGames || 0;
+                    this.updateUI();
+                    this.updateHistory();
+                }
+            }
+
+            saveUserData() {
+                if (auth.currentUser) {
+                    auth.users[auth.currentUser] = {
+                        password: auth.users[auth.currentUser].password,
+                        balance: this.balance,
+                        gameHistory: this.gameHistory,
+                        wins: this.wins,
+                        totalGames: this.totalGames
+                    };
+                    localStorage.setItem('tradingUsers', JSON.stringify(auth.users));
+                    document.getElementById('quickBalance').textContent = 'Rp' + this.formatNumber(this.balance);
+                }
+            }
+
+            init() {
+                this.setupChart();
+                this.updateUI();
+                this.setupEventListeners();
+            }
+
+            setupChart() {
+                const ctx = document.getElementById('multiplierChart').getContext('2d');
+                this.chart = new Chart(ctx, {
+                    type: 'line',
+                    data: { 
+                        labels: [], 
+                        datasets: [{ 
+                            label: 'Multiplier', 
+                            data: [0], 
+                            borderColor: '#00ff88', 
+                            backgroundColor: 'rgba(0,255,136,0.15)', 
+                            borderWidth: 4, 
+                            fill: true, 
+                            tension: 0.4,
+                            pointBackgroundColor: '#00ff88',
+                            pointBorderColor: '#fff',
+                            pointBorderWidth: 3,
+                            pointRadius: 6
+                        }] 
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: { 
+                            y: { 
+                                beginAtZero: true, 
+                                grid: { color: 'rgba(255,255,255,0.08)' }, 
+                                ticks: { color: 'rgba(255,255,255,0.7)', font: { size: 12 } } 
+                            }, 
+                            x: { 
+                                grid: { color: 'rgba(255,255,255,0.08)' }, 
+                                ticks: { color: 'rgba(255,255,255,0.7)', font: { size: 12 } } 
+                            } 
+                        },
+                        plugins: { legend: { display: false } },
+                        animation: { duration: 1500, easing: 'easeOutQuart' },
+                        elements: {
+                            point: { hoverRadius: 10 }
+                        }
+                    }
+                });
+            }
+
+            setupEventListeners() {
+                document.getElementById('buyBtn').addEventListener('click', () => this.placeBet());
+                document.getElementById('sellBtn').addEventListener('click', () => this.cashOut());
+                
+                document.getElementById('betAmount').addEventListener('input', (e) => {
+                    let value = e.target.value.replace(/[^\d]/g, '');
+                    if (value) {
+                        e.target.value = 'Rp ' + value.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+                    }
+                });
+            }
+
+            placeBet() {
+                let betStr = document.getElementById('betAmount').value.replace(/[^\d]/g, '');
+                let betAmount = parseFloat(betStr) || 0;
+                
+                if (betAmount <= 0 || betAmount > this.balance) {
+                    alert('❌ Bet harus lebih dari 0 dan tidak boleh lebih dari saldo!');
+                    return;
+                }
+
+                this.currentBet = betAmount;
+                this.balance -= betAmount;
+                this.isBetPlaced = true;
+                this.currentMultiplier = 1.00;
+                this.chartData = [1.00];
+                this.startGameLoop();
+                
+                document.getElementById('buyBtn').disabled = true;
+                document.getElementById('sellBtn').disabled = false;
+                document.getElementById('status').innerHTML = '<i class="fas fa-exclamation-triangle"></i> ⚠️ Perhatian!! -0.90x uang otomatis HANGUS!';
+                document.getElementById('status').className = 'status active glass';
+                document.getElementById('currentMultiplier').className = 'multiplier positive glass';
+                
+                this.updateUI();
+                this.updateChart();
+                this.saveUserData();
+            }
+
+            startGameLoop() {
+                this.isGameActive = true;
+                this.gameInterval = setInterval(() => {
+                    if (this.isGameActive && this.isBetPlaced) this.updateMultiplier();
+                }, 400);
+            }
+
+            updateMultiplier() {
+                const rand = Math.random();
+                if (rand < 0.48) {
+                    const decreases = [0.015, 0.02, 0.025, 0.03, 0.035];
+                    this.currentMultiplier -= decreases[Math.floor(Math.random() * decreases.length)];
+                } else if (rand < 0.88) {
+                    const increases = [0.035, 0.045, 0.055, 0.065, 0.075];
+                    this.currentMultiplier += increases[Math.floor(Math.random() * increases.length)];
+                } else {
+                    this.currentMultiplier += Math.random() * 0.8 + 0.4;
+                }
+                
+                if (this.currentMultiplier <= 0.02) {
+                    this.autoCrash();
+                    return;
+                }
+                
+                if (this.currentMultiplier < 0.01) this.currentMultiplier = 0.01;
+                this.updateUI();
+                this.updateChart();
+            }
+
+            autoCrash() {
+                this.totalGames++;
+                this.gameHistory.unshift({
+                    multiplier: 'AUTO CRASH',
+                    profit: -this.currentBet,
+                    timestamp: new Date().toLocaleTimeString('id-ID'),
+                    isWin: false
+                });
+                this.stopGame();
+                this.updateUI();
+                this.updateHistory();
+                this.saveUserData();
+            }
+
+            cashOut() {
+                if (!this.isBetPlaced) return;
+                const profit = this.currentBet * this.currentMultiplier;
+                this.balance += profit;
+                if (this.currentMultiplier >= 1) this.wins++;
+                this.totalGames++;
+                this.gameHistory.unshift({
+                    multiplier: this.currentMultiplier.toFixed(2),
+                    profit: profit,
+                    timestamp: new Date().toLocaleTimeString('id-ID'),
+                    isWin: this.currentMultiplier >= 1
+                });
+                this.stopGame();
+                this.updateUI();
+                this.updateHistory();
+                this.saveUserData();
+            }
+
+            stopGame() {
+                this.isGameActive = false;
+                this.isBetPlaced = false;
+                this.currentBet = 0;
+                if (this.gameInterval) clearInterval(this.gameInterval);
+                document.getElementById('buyBtn').disabled = false;
+                document.getElementById('sellBtn').disabled = true;
+                document.getElementById('status').innerHTML = '<i class="fas fa-play-circle"></i> BELI dulu untuk mulai trading!';
+                document.getElementById('status').className = 'status waiting glass';
+                document.getElementById('currentMultiplier').textContent = '0.00x';
+                document.getElementById('currentMultiplier').className = 'multiplier waiting glass';
+                document.getElementById('betAmount').value = '';
+            }
+
+            updateChart() {
+                this.chartData.push(this.currentMultiplier);
+                if (this.chartData.length > 50) this.chartData.shift();
+                this.chart.data.labels = Array.from({length: this.chartData.length}, (_, i) => '');
+                this.chart.data.datasets[0].data = this.chartData;
+                this.chart.update('none');
+            }
+
+            formatMultiplier(m) {
+                if (typeof m === 'string') return m;
+                if (m >= 100) return '+' + Math.round(m) + 'x';
+                else if (m >= 10) return '+' + m.toFixed(2) + 'x';
+                else if (m >= 1) return '+' + m.toFixed(2) + 'x';
+                else return m.toFixed(2) + 'x';
+            }
+
+            formatNumber(num) {
+                return Math.round(Math.abs(num)).toLocaleString('id-ID');
+            }
+
+            updateUI() {
+                document.getElementById('balance').textContent = 'Rp' + this.formatNumber(this.balance);
+                document.getElementById('quickBalance').textContent = 'Rp' + this.formatNumber(this.balance);
+                
+                if (this.isBetPlaced) {
+                    document.getElementById('currentMultiplier').textContent = this.formatMultiplier(this.currentMultiplier);
+                    document.getElementById('currentMultiplier').className = 'multiplier ' + (this.currentMultiplier >= 1 ? 'positive' : 'negative') + ' glass';
+                }
+
+                const winRate = this.totalGames > 0 ? Math.round((this.wins / this.totalGames) * 100) : 0;
+                document.getElementById('winRate').textContent = winRate + '%';
+                
+                const maxMult = Math.max(...this.gameHistory.map(h => h.multiplier === 'AUTO CRASH' ? 1 : parseFloat(h.multiplier)), 1);
+                document.getElementById('maxMultiplier').textContent = maxMult.toFixed(2) + 'x';
+                
+                document.getElementById('totalProfit').textContent = 'Rp' + this.formatNumber(this.balance - 10000000);
+            }
+
+            updateHistory() {
+                document.getElementById('historyList').innerHTML = this.gameHistory.slice(0, 8).map(item => `
+                    <div class="history-item glass">
+                        <span style="color: ${item.multiplier === 'AUTO CRASH' ? '#ff6b6b' : '#00ff88'}; font-weight: 600;">
+                            ${item.multiplier === 'AUTO CRASH' ? '💥 ' + item.multiplier : '🚀 ' + item.multiplier + 'x'}
+                        </span>
+                        <span style="color: ${item.profit >= 0 ? '#00ff88' : '#ff6b6b'}; font-weight: 700;">
+                            ${item.profit >= 0 ? '+' : ''}Rp${this.formatNumber(Math.abs(item.profit))}
+                        </span>
+                        <small style="opacity: 0.6; font-size: 0.8em;">${item.timestamp}</small>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Initialize Premium Game
+        const game = new SpacemanGame();
+        auth.init();
+
+        // Premium Entrance Animation
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 1s ease-in-out';
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
